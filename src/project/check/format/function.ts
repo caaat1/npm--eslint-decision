@@ -67,10 +67,13 @@ function describeClean(result: ProjectCheck): string[] {
   return [text.clean]
 }
 
-export function formatProjectCheck(result: ProjectCheck): string {
+export function formatProjectCheck(
+  result: ProjectCheck,
+  command: string
+): string {
   const { check, configFile, files, outgrown } = result
   const lines = [
-    text.head({ configFile, count: files.length }),
+    text.head({ command, configFile, count: files.length }),
     ...describeSection(text.undecided.title, describeUndecided(result)),
     ...describeSection(
       text.stale.title,
