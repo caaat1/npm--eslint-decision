@@ -24,6 +24,8 @@ recommended rules, every rule there is, or a config you already share.
 
 ## Setup
 
+The package is not on npm yet; the first release is being prepared.
+
 ```sh
 npm install --save-dev eslint-decision eslint @eslint/js
 ```
