@@ -1,7 +1,7 @@
 {
   "author": "Konstantin Golov",
   "bin": {
-    "eslint-decision": "./dist/project/check/cli.js"
+    "eslint-decision": "dist/project/check/cli.js"
   },
   "bugs": {
     "url": "https://github.com/caaat1/npm--eslint-decision/issues"

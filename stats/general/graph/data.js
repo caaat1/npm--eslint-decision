@@ -2,6 +2,7 @@ const project = 'eslint-decision'
 const scope = 'src'
 const raw = [
   {
+    commit: '6c191fc Split the decision records and their check out of taut',
     label: '12/31 16:36',
     withTest: {
       bytePerEntry: 492,
@@ -14,6 +15,33 @@ const raw = [
       file: 67,
       line: 2185,
       linePerFile: 32.6,
+    },
+    withoutTest: {
+      bytePerEntry: 300,
+      entry: 115,
+      linePerEntry: 10.4,
+      byteAllocated: 225280,
+      byte: 34513,
+      bytePerFile: 639,
+      bytePerLine: 29,
+      file: 54,
+      line: 1192,
+      linePerFile: 22.1,
+    },
+  },
+  {
+    label: '12/31 16:47',
+    withTest: {
+      bytePerEntry: 493,
+      entry: 128,
+      linePerEntry: 17.1,
+      byteAllocated: 290816,
+      byte: 63085,
+      bytePerFile: 942,
+      bytePerLine: 28.8,
+      file: 67,
+      line: 2189,
+      linePerFile: 32.7,
     },
     withoutTest: {
       bytePerEntry: 300,
