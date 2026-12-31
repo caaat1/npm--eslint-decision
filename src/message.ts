@@ -1,5 +1,3 @@
-import { packageName } from './package/name/const.ts'
-
 function countFile(count: number): string {
   return `${String(count)} file(s)`
 }
@@ -16,10 +14,14 @@ export const message = {
   check: {
     clean: 'every change is decided, no record is stale or outgrown',
     head: ({
+      command,
       configFile,
       count,
-    }: Readonly<{ configFile: string; count: number }>): string =>
-      `${packageName}: ${configFile}, ${countFile(count)} checked`,
+    }: Readonly<{
+      command: string
+      configFile: string
+      count: number
+    }>): string => `${command}: ${configFile}, ${countFile(count)} checked`,
     outgrown: {
       record: (
         record: Readonly<{ kind: string; rule: string; scope: string }>

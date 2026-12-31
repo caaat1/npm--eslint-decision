@@ -3,7 +3,6 @@ import { pathToFileURL } from 'node:url'
 import type { Linter } from 'eslint'
 
 import { isObject } from '../../object/is/function.ts'
-import { projectExport } from '../export/const.ts'
 import type { Project } from '../type.ts'
 
 import type { ProjectRead } from './type.ts'
@@ -32,23 +31,26 @@ async function readConfig(loaded: unknown): Promise<Linter.Config[]> {
   return [found].flat(Infinity).filter((each) => isConfig(each))
 }
 
-function readExport(loaded: unknown): Project | undefined {
+function readExport(loaded: unknown, exportName: string): Project | undefined {
   if (!isObject(loaded)) {
     return undefined
   }
-  const found: unknown = Reflect.get(loaded, projectExport)
+  const found: unknown = Reflect.get(loaded, exportName)
   if (isProject(found)) {
     return found
   }
   return undefined
 }
 
-export async function readProject(configFile: string): Promise<ProjectRead> {
+export async function readProject(
+  configFile: string,
+  exportName: string
+): Promise<ProjectRead> {
   const loaded: unknown = await import(pathToFileURL(configFile).href)
-  const found = readExport(loaded)
+  const found = readExport(loaded, exportName)
   if (found === undefined) {
     throw new Error(
-      `${configFile} exports no \`${projectExport}\` built by buildProject`
+      `${configFile} exports no \`${exportName}\` built by buildProject`
     )
   }
   return { config: await readConfig(loaded), project: found }

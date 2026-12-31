@@ -152,6 +152,25 @@ data, so a team can publish its own and let each project record only where
 it differs. Stale records are reported for the project's own decisions,
 not for those inside a shared layer.
 
+## Building on it
+
+A shared config can bring its own command, so its users never see this
+package's names. `reportProject` runs the check and returns its text:
+
+```js
+import { reportProject } from 'eslint-decision'
+
+const { isPassed, text } = await reportProject({
+  command: 'house-check',
+  cwd: process.cwd(),
+  exportName: 'house',
+})
+```
+
+`checkProject` returns the findings as data instead. To test a layer before
+publishing it, `checkDecision` runs the same comparison on ESLint options you
+pass in, with no config file.
+
 ## Requirements
 
 - Node `^22.22.2 || ^24.15.0 || >=26.0.0`

@@ -72,5 +72,5 @@
     "validate": "pnpm run type-check && pnpm run lint && pnpm run lint:taut && pnpm run test && pnpm run stats:general:check"
   },
   "type": "module",
-  "version": "0.1.0"
+  "version": "0.2.0"
 }

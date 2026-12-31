@@ -30,6 +30,7 @@ const raw = [
     },
   },
   {
+    commit: 'f988178 Keep the command when npm publishes',
     label: '12/31 16:47',
     withTest: {
       bytePerEntry: 493,
@@ -54,6 +55,33 @@ const raw = [
       file: 54,
       line: 1192,
       linePerFile: 22.1,
+    },
+  },
+  {
+    label: '12/31 16:59',
+    withTest: {
+      bytePerEntry: 503,
+      entry: 134,
+      linePerEntry: 17.3,
+      byteAllocated: 307200,
+      byte: 67371,
+      bytePerFile: 949,
+      bytePerLine: 29,
+      file: 71,
+      line: 2321,
+      linePerFile: 32.7,
+    },
+    withoutTest: {
+      bytePerEntry: 302,
+      entry: 120,
+      linePerEntry: 10.3,
+      byteAllocated: 237568,
+      byte: 36184,
+      bytePerFile: 635,
+      bytePerLine: 29.2,
+      file: 57,
+      line: 1240,
+      linePerFile: 21.8,
     },
   },
 ]
