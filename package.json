@@ -54,7 +54,6 @@
     "eslint": "^10.15.0"
   },
   "prettier": "@fibber/eslint-config-taut/prettier.json",
-  "private": true,
   "repository": {
     "type": "git",
     "url": "git+https://github.com/caaat1/npm--eslint-decision.git"
@@ -65,6 +64,7 @@
     "lint:fix": "pnpm run lint --fix",
     "lint:taut": "taut-check",
     "prepare": "husky",
+    "prepublishOnly": "pnpm run build",
     "stats:general": "codebase-growth",
     "stats:general:check": "codebase-growth check",
     "test": "node --test --test-reporter=dot --test-timeout=60000 \"src/**/*.test.ts\"",
