@@ -44,16 +44,22 @@ function keepRule(config: Linter.Config, rule: string): Linter.Config {
   return { ...config, rules: { [rule]: entry } }
 }
 
+function listSample(rulesEach: readonly Rules[]): number[] {
+  return rulesEach.map((rules) => rulesEach.indexOf(rules))
+}
+
 async function readRuleEach({
   cwd,
   declared,
   files,
   rule,
+  sample,
 }: Readonly<{
   cwd: string
   declared: ProjectBuildSubject
   files: readonly string[]
   rule: string
+  sample: readonly number[]
 }>): Promise<(Linter.RuleEntry | undefined)[]> {
   const eslint = new ESLint({
     cwd,
@@ -62,12 +68,18 @@ async function readRuleEach({
     ),
     overrideConfigFile: true,
   })
-  return await Promise.all(
-    files.map(async (file) => {
-      const rules = await readRules(eslint, file)
-      return readRulesEntry(rules, rule)
-    })
+  const entryBySample = new Map(
+    await Promise.all(
+      files
+        .entries()
+        .filter(([index]) => sample.at(index) === index)
+        .map(async ([index, file]) => {
+          const rules = await readRules(eslint, file)
+          return [index, readRulesEntry(rules, rule)] as const
+        })
+    )
   )
+  return sample.map((index) => entryBySample.get(index))
 }
 
 function without(
@@ -160,6 +172,7 @@ export async function checkDecision(
   )
   const owned = listOwned(subject)
   const every = owned.map(({ decision }) => decision)
+  const sample = listSample(expected)
   const rest = await Promise.all(
     every.map(
       async (decision) =>
@@ -168,6 +181,7 @@ export async function checkDecision(
           declared: without(subject, decision),
           files,
           rule: decision.rule,
+          sample,
         })
     )
   )

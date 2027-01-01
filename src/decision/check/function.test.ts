@@ -246,3 +246,27 @@ await test('a hand-over to a rule that is off is unowned, per file', async () =>
     ]
   )
 })
+
+await test('files that share a config are each reported, no others', async () => {
+  const cwd = await makeCwd()
+  const handover = handOver('no-alert')
+  const toolOnly: Layer = {
+    baseline: [{ files: ['tool/**'], rules: { 'no-console': 'error' } }],
+    decision: [],
+  }
+  const { stale, unowned } = await checkDecision({
+    actual: configured(
+      [...toolOnly.baseline, buildDecisionConfig(handover)],
+      cwd
+    ),
+    cwd,
+    decision: [handover],
+    files: ['src/a.js', 'tool/b.js', 'src/c.js', 'tool/d.js'],
+    layer: [toolOnly],
+  })
+  assert.deepEqual(stale, [])
+  assert.deepEqual(
+    unowned.map(({ file }) => file),
+    ['tool/b.js', 'tool/d.js']
+  )
+})
