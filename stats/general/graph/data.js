@@ -3,7 +3,7 @@ const scope = 'src'
 const raw = [
   {
     commit: '6c191fc Split the decision records and their check out of taut',
-    label: '12/31 16:36',
+    label: '2026/12/31 16:36',
     withTest: {
       bytePerEntry: 492,
       entry: 128,
@@ -31,7 +31,7 @@ const raw = [
   },
   {
     commit: 'f988178 Keep the command when npm publishes',
-    label: '12/31 16:47',
+    label: '2026/12/31 16:47',
     withTest: {
       bytePerEntry: 493,
       entry: 128,
@@ -58,7 +58,8 @@ const raw = [
     },
   },
   {
-    label: '12/31 16:59',
+    commit: '5a05afe Let another tool run the check under its own names',
+    label: '2026/12/31 16:59',
     withTest: {
       bytePerEntry: 503,
       entry: 134,
@@ -82,6 +83,33 @@ const raw = [
       file: 57,
       line: 1240,
       linePerFile: 21.8,
+    },
+  },
+  {
+    label: '2027/01/01 17:03',
+    withTest: {
+      bytePerEntry: 503,
+      entry: 134,
+      linePerEntry: 17.3,
+      byteAllocated: 307200,
+      byte: 67339,
+      bytePerFile: 948,
+      bytePerLine: 29.1,
+      file: 71,
+      line: 2318,
+      linePerFile: 32.6,
+    },
+    withoutTest: {
+      bytePerEntry: 301,
+      entry: 120,
+      linePerEntry: 10.3,
+      byteAllocated: 237568,
+      byte: 36152,
+      bytePerFile: 634,
+      bytePerLine: 29.2,
+      file: 57,
+      line: 1237,
+      linePerFile: 21.7,
     },
   },
 ]
