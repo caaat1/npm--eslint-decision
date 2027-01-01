@@ -23,7 +23,7 @@ It brings no rules of its own. You choose the baseline: ESLint's
 recommended rules, every rule there is, or a config you already share.
 
 The story behind it:
-[Your ESLint config is full of decisions nobody remembers](https://dev.to/caaat1/your-eslint-config-is-full-of-decisions-nobody-remembers-30n9).
+[Your ESLint config is full of decisions nobody remembers](https://dev.to/fibber/your-eslint-config-is-full-of-decisions-nobody-remembers-30n9).
 
 ## Setup
 
