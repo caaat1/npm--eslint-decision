@@ -28,7 +28,7 @@
 </style>
 <rect class="surface" width="100%" height="100%" rx="6"/>
 <text class="title" x="16" y="26">eslint-decision: lines over time</text>
-<text x="16" y="44">5 snapshots, evenly spaced</text>
+<text x="16" y="44">6 snapshots, evenly spaced</text>
 <path class="grid" d="M56 236H584"/>
 <text x="48" y="240" text-anchor="end">0</text>
 <path class="grid" d="M56 201.6H584"/>
@@ -42,16 +42,16 @@
 <path class="grid" d="M56 64H584"/>
 <text x="48" y="68" text-anchor="end">2,500</text>
 <text x="56" y="256" text-anchor="middle">2026-12-31</text>
-<text x="452" y="256" text-anchor="middle">2027-01-01</text>
+<text x="372.8" y="256" text-anchor="middle">2027-01-01</text>
 <g class="all">
-<path class="area" d="M56 85.7L188 85.4L320 76.3L452 76.5L584 74.2L584 236L56 236Z"/>
-<path class="line" d="M56 85.7L188 85.4L320 76.3L452 76.5L584 74.2"/>
-<circle class="dot" cx="584" cy="74.2" r="5"/>
-<path class="key" d="M598 74.2H610"/>
-<text x="616" y="78.2"><tspan class="value">2,352</tspan> with tests</text>
+<path class="area" d="M56 85.7L161.6 85.4L267.2 76.3L372.8 76.5L478.4 74.2L584 73.9L584 236L56 236Z"/>
+<path class="line" d="M56 85.7L161.6 85.4L267.2 76.3L372.8 76.5L478.4 74.2L584 73.9"/>
+<circle class="dot" cx="584" cy="73.9" r="5"/>
+<path class="key" d="M598 73.9H610"/>
+<text x="616" y="77.9"><tspan class="value">2,356</tspan> with tests</text>
 </g>
 <g class="code">
-<path class="line" d="M56 154L188 154L320 150.7L452 150.9L584 149.9"/>
+<path class="line" d="M56 154L161.6 154L267.2 150.7L372.8 150.9L478.4 149.9L584 149.9"/>
 <circle class="dot" cx="584" cy="149.9" r="5"/>
 <path class="key" d="M598 149.9H610"/>
 <text x="616" y="153.9"><tspan class="value">1,251</tspan> without tests</text>

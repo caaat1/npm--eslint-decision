@@ -114,6 +114,7 @@ const raw = [
     },
   },
   {
+    commit: '900d515 Judge a record on one file per distinct config',
     label: '2027/01/01 17:03',
     withTest: {
       bytePerEntry: 510,
@@ -126,6 +127,33 @@ const raw = [
       file: 71,
       line: 2352,
       linePerFile: 33.1,
+    },
+    withoutTest: {
+      bytePerEntry: 305,
+      entry: 120,
+      linePerEntry: 10.4,
+      byteAllocated: 237568,
+      byte: 36587,
+      bytePerFile: 642,
+      bytePerLine: 29.2,
+      file: 57,
+      line: 1251,
+      linePerFile: 21.9,
+    },
+  },
+  {
+    label: '2027/01/01 17:04',
+    withTest: {
+      bytePerEntry: 511,
+      entry: 134,
+      linePerEntry: 17.6,
+      byteAllocated: 307200,
+      byte: 68456,
+      bytePerFile: 964,
+      bytePerLine: 29.1,
+      file: 71,
+      line: 2356,
+      linePerFile: 33.2,
     },
     withoutTest: {
       bytePerEntry: 305,
