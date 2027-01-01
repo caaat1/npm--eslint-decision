@@ -86,6 +86,7 @@ const raw = [
     },
   },
   {
+    commit: '77e9db4 Look a rule up directly instead of searching every rule',
     label: '2027/01/01 17:03',
     withTest: {
       bytePerEntry: 503,
@@ -110,6 +111,33 @@ const raw = [
       file: 57,
       line: 1237,
       linePerFile: 21.7,
+    },
+  },
+  {
+    label: '2027/01/01 17:03',
+    withTest: {
+      bytePerEntry: 510,
+      entry: 134,
+      linePerEntry: 17.6,
+      byteAllocated: 307200,
+      byte: 68353,
+      bytePerFile: 963,
+      bytePerLine: 29.1,
+      file: 71,
+      line: 2352,
+      linePerFile: 33.1,
+    },
+    withoutTest: {
+      bytePerEntry: 305,
+      entry: 120,
+      linePerEntry: 10.4,
+      byteAllocated: 237568,
+      byte: 36587,
+      bytePerFile: 642,
+      bytePerLine: 29.2,
+      file: 57,
+      line: 1251,
+      linePerFile: 21.9,
     },
   },
 ]
